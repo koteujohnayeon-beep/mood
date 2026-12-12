@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111114">
+    <meta name="description" content="YouTube에서 음악을 찾아 바로 재생하는 나만의 음악 플레이어">
+    <title>mood — 나만의 음악 플레이어</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="mood 홈">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>mood<span class="brand-period">.</span></span>
+        </a>
+
+        <nav class="primary-nav" aria-label="메인 메뉴">
+          <a class="nav-link active" href="#home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+            <span>둘러보기</span>
+          </a>
+          <a class="nav-link" href="#search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <span>검색</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section-heading">
+          <span>내 라이브러리</span>
+          <button class="icon-button small" id="settings-button" type="button" aria-label="API 키 설정" title="API 키 설정">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v8m-4-4h8"/><circle cx="12" cy="12" r="9"/></svg>
+          </button>
+        </div>
+        <p class="sidebar-note">검색 기록과 재생목록은<br>곧 만날 수 있어요.</p>
+
+        <div class="sidebar-bottom">
+          <span class="status-dot"></span>
+          <span id="connection-label">YouTube 연결 설정 필요</span>
+        </div>
+      </aside>
+
+      <main class="main-content" id="home">
+        <header class="topbar">
+          <div class="topbar-caption"><span class="live-dot"></span> YOUR SOUND, YOUR WAY</div>
+          <button class="profile-button" id="top-settings-button" type="button" aria-label="YouTube 연결 설정">
+            <span class="profile-avatar">M</span>
+            <span class="profile-label">내 음악</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+        </header>
+
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> FIND YOUR FREQUENCY</p>
+            <h1>오늘의 기분에<br>딱 맞는 <span>음악</span>.</h1>
+            <p class="hero-description">듣고 싶은 노래를 검색하고,<br class="mobile-break"> 지금 바로 재생해 보세요.</p>
+
+            <form class="search-form" id="search-form" role="search">
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+              <input id="search-input" type="search" placeholder="노래, 아티스트, 앨범 검색" autocomplete="off" aria-label="노래 검색">
+              <kbd>Enter <span>↵</span></kbd>
+              <button type="submit" class="search-submit" aria-label="검색">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+            </form>
+
+            <div class="quick-searches">
+              <span>인기 검색</span>
+              <button type="button" class="quick-search" data-query="잔나비 주저하는 연인들을 위해">잔나비</button>
+              <button type="button" class="quick-search" data-query="NewJeans Ditto">NewJeans</button>
+              <button type="button" class="quick-search" data-query="Laufey From The Start">Laufey</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-disc"><div class="disc-grooves"></div><div class="disc-center"><span>m</span></div></div>
+            <div class="art-spark spark-one">✳</div>
+            <div class="art-spark spark-two">✦</div>
+            <div class="art-caption">SIDE A <span>—</span> 01</div>
+          </div>
+        </section>
+
+        <section class="results-section" id="search" aria-live="polite">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker" id="results-kicker">YOUR NEXT FAVORITE</p>
+              <h2 id="results-title">음악을 찾아볼까요?</h2>
+            </div>
+            <span class="result-count" id="result-count"></span>
+          </div>
+
+          <p class="message-banner" id="message-banner" hidden></p>
+          <div class="results-grid" id="results-grid"></div>
+
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <p class="empty-title">마음에 드는 노래를 찾아보세요</p>
+            <p class="empty-description">위 검색창에 노래나 아티스트를 입력하면<br>YouTube 음악을 바로 들을 수 있어요.</p>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <span>MADE FOR YOUR MOMENTS</span>
+          <span>검색과 재생은 YouTube에서 제공됩니다.</span>
+        </footer>
+      </main>
+
+      <aside class="player-panel" aria-label="현재 재생 중">
+        <div class="player-panel-heading">
+          <div>
+            <span class="section-kicker">NOW PLAYING</span>
+            <h2>지금 듣는 음악</h2>
+          </div>
+          <span class="playing-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="player-frame-wrap" id="player-frame-wrap">
+          <div class="player-placeholder" id="player-placeholder">
+            <div class="placeholder-disc"><span class="placeholder-note">♪</span></div>
+            <p>아직 재생 중인 음악이 없어요</p>
+            <span>검색 결과에서 노래를 골라보세요</span>
+          </div>
+          <iframe
+            id="youtube-player"
+            title="YouTube 음악 플레이어"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            hidden>
+          </iframe>
+        </div>
+
+        <div class="now-playing-info">
+          <div class="now-playing-text">
+            <p id="now-playing-title">무엇을 들을까요?</p>
+            <span id="now-playing-channel">마음에 드는 노래를 검색해 보세요</span>
+          </div>
+          <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+        </div>
+
+        <div class="player-disclaimer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+          <p>YouTube 공식 플레이어로 재생됩니다.<br>광고 및 재생 정책은 YouTube를 따릅니다.</p>
+        </div>
+      </aside>
+    </div>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form class="settings-form" id="settings-form">
+        <button class="dialog-close icon-button" id="close-settings" type="button" aria-label="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <div class="dialog-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        </div>
+        <p class="section-kicker">ONE-TIME SETUP</p>
+        <h2 id="settings-title">YouTube 연결하기</h2>
+        <p class="settings-description">YouTube Data API 키를 입력하면 검색을 시작할 수 있어요. 키는 이 브라우저에만 저장됩니다.</p>
+        <label class="api-key-label" for="api-key-input">YouTube Data API v3 키</label>
+        <input id="api-key-input" class="api-key-input" type="password" placeholder="API 키 입력" autocomplete="off" spellcheck="false">
+        <p class="settings-error" id="settings-error" aria-live="polite"></p>
+        <button class="settings-save" type="submit">저장하고 시작하기 <span>→</span></button>
+        <a class="api-help-link" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noreferrer">Google Cloud에서 API 키 만들기 <span>↗</span></a>
+        <p class="settings-footnote">브라우저에서 직접 API를 호출하므로, Google Cloud에서 HTTP 리퍼러 제한을 설정한 키를 사용하세요.</p>
+        <button class="remove-key-button" id="remove-key" type="button" hidden>저장된 키 삭제</button>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

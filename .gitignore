@@ -1,0 +1,8 @@
+# Generated locally by install-shortcut.ps1
+mood.ico
+
+# Editor / OS
+.vscode/
+.claude/
+Thumbs.db
+desktop.ini

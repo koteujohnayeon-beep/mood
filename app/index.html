@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="mood">
+  <title>mood</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></symbol>
+    <symbol id="i-repeat-one" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></symbol>
+    <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
+    <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0013 21a9 9 0 000-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
+    <symbol id="i-playlist-add" viewBox="0 0 24 24"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></symbol>
+    <symbol id="i-play-next" viewBox="0 0 24 24"><path d="M21 3H3c-1.11 0-2 .89-2 2v12c0 1.1.89 2 2 2h5v2h8v-2h2v-2H3V5h18v8h2V5c0-1.11-.9-2-2-2zm-8 7V7h-2v3H8v2h3v3h2v-3h3v-2h-3zm11 8l-4.5 4.5L18 21l3-3-3-3 1.5-1.5L24 18z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M12.65 10A5.99 5.99 0 007 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 005.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><path d="M16 20H2V4h14v16zm2-12h4V4h-4v4zm0 12h4v-4h-4v4zm0-6h4v-4h-4v4z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM9.5 16.5v-9l7 4.5-7 4.5z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5a2.5 2.5 0 01-5 0 2.5 2.5 0 012.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+    <symbol id="i-library-add" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></symbol>
+    <symbol id="i-library-check" viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7.53 12L9 10.5l1.4-1.41 2.07 2.08L17.6 6 19 7.41 12.47 14zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <button class="brand" type="button" data-nav="home" aria-label="홈으로">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">mood<span>.</span></span>
+      </button>
+
+      <nav class="nav">
+        <button class="nav-item" type="button" data-nav="home"><svg class="ic"><use href="#i-home"/></svg><span class="nav-label">홈</span></button>
+        <button class="nav-item" type="button" data-nav="search"><svg class="ic"><use href="#i-search"/></svg><span class="nav-label">검색</span></button>
+      </nav>
+
+      <div class="nav-heading"><span>보관함</span></div>
+      <nav class="nav">
+        <button class="nav-item" type="button" data-nav="liked"><svg class="ic"><use href="#i-heart-fill"/></svg><span class="nav-label">좋아요 표시한 곡</span><span class="nav-count" id="liked-count"></span></button>
+        <button class="nav-item" type="button" data-nav="recent"><svg class="ic"><use href="#i-history"/></svg><span class="nav-label">최근 재생</span></button>
+        <button class="nav-item" type="button" data-nav="artists"><svg class="ic"><use href="#i-person"/></svg><span class="nav-label">아티스트</span></button>
+        <button class="nav-item" type="button" data-nav="albums"><svg class="ic"><use href="#i-library"/></svg><span class="nav-label">앨범</span></button>
+      </nav>
+
+      <div class="nav-heading">
+        <span>재생목록</span>
+        <button class="icon-btn sm" type="button" id="new-playlist" title="새 재생목록"><svg class="ic"><use href="#i-add"/></svg></button>
+      </div>
+      <nav class="nav nav-scroll" id="playlist-nav"></nav>
+
+      <button class="connection" type="button" id="open-settings">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="nav-label" id="status-label">YouTube 연결 설정</span>
+        <svg class="ic"><use href="#i-key"/></svg>
+      </button>
+    </aside>
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="brand mobile-brand" type="button" data-nav="home" aria-label="홈으로">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="icon-btn nav-back" type="button" id="nav-back" title="뒤로" hidden><svg class="ic"><use href="#i-back"/></svg></button>
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input id="search-input" type="search" placeholder="노래, 아티스트, 뮤직비디오 검색" aria-label="검색" spellcheck="false">
+        <kbd>/</kbd>
+      </form>
+      <div class="topbar-actions">
+        <button class="icon-btn" type="button" id="toggle-np" title="지금 재생 중 패널"><svg class="ic"><use href="#i-panel"/></svg></button>
+      </div>
+    </header>
+
+    <!-- Main view -->
+    <main class="main" id="main"></main>
+
+    <!-- Now playing panel -->
+    <aside class="np" id="np">
+      <div class="np-head">
+        <button class="icon-btn" type="button" id="np-close" title="닫기"><svg class="ic"><use href="#i-down"/></svg></button>
+        <span>지금 재생 중</span>
+        <span class="np-head-spacer"></span>
+      </div>
+      <div class="np-slot" id="np-slot">
+        <div class="np-placeholder"><svg class="ic"><use href="#i-note"/></svg></div>
+      </div>
+      <div class="np-meta">
+        <div class="np-text">
+          <div class="np-title" id="np-title">재생 중인 곡이 없어요</div>
+          <div class="np-artist" id="np-artist">검색해서 바로 들어 보세요</div>
+        </div>
+        <button class="icon-btn" type="button" id="np-theater" title="크게 보기 (뮤직비디오)"><svg class="ic"><use href="#i-expand"/></svg></button>
+        <button class="icon-btn like-btn np-mobile" type="button" id="np-like" title="좋아요" hidden><svg class="ic"><use href="#i-heart"/></svg></button>
+        <button class="icon-btn np-mobile" type="button" id="np-more" title="더보기" hidden><svg class="ic"><use href="#i-more"/></svg></button>
+      </div>
+      <div class="np-controls">
+        <input class="range np-seek" id="np-seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="재생 위치">
+        <div class="np-times"><span id="np-cur">0:00</span><span id="np-dur">0:00</span></div>
+        <div class="np-buttons">
+          <button class="icon-btn" type="button" id="np-shuffle" title="셔플"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+          <button class="icon-btn np-big" type="button" id="np-prev" title="이전 곡"><svg class="ic"><use href="#i-prev"/></svg></button>
+          <button class="icon-btn np-play" type="button" id="np-play" title="재생/일시정지"><svg class="ic"><use href="#i-play"/></svg></button>
+          <button class="icon-btn np-big" type="button" id="np-next" title="다음 곡"><svg class="ic"><use href="#i-next"/></svg></button>
+          <button class="icon-btn" type="button" id="np-repeat" title="반복"><svg class="ic"><use href="#i-repeat"/></svg></button>
+        </div>
+      </div>
+      <div class="np-tabs">
+        <span class="np-tab">다음 트랙</span>
+        <button class="text-btn" type="button" id="clear-queue">비우기</button>
+      </div>
+      <div class="np-queue" id="np-queue"></div>
+    </aside>
+
+    <!-- Player bar -->
+    <footer class="playerbar">
+      <input class="seek range" id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="재생 위치">
+      <div class="pb-left">
+        <button class="icon-btn" type="button" id="btn-prev" title="이전 곡 (P)"><svg class="ic"><use href="#i-prev"/></svg></button>
+        <button class="icon-btn play-btn" type="button" id="btn-play" title="재생/일시정지 (Space)"><svg class="ic"><use href="#i-play"/></svg></button>
+        <button class="icon-btn" type="button" id="btn-next" title="다음 곡 (N)"><svg class="ic"><use href="#i-next"/></svg></button>
+        <span class="pb-time" id="pb-time">0:00 / 0:00</span>
+      </div>
+      <div class="pb-center">
+        <div class="pb-art" id="pb-slot"><img class="pb-thumb" id="pb-thumb" alt="" hidden></div>
+        <div class="pb-text">
+          <div class="pb-title" id="pb-title"></div>
+          <div class="pb-artist" id="pb-artist"></div>
+        </div>
+        <button class="icon-btn like-btn" type="button" id="pb-like" title="좋아요" hidden><svg class="ic"><use href="#i-heart"/></svg></button>
+        <button class="icon-btn" type="button" id="pb-more" title="더보기" hidden><svg class="ic"><use href="#i-more"/></svg></button>
+      </div>
+      <div class="pb-right">
+        <div class="volume">
+          <button class="icon-btn" type="button" id="btn-mute" title="음소거 (M)"><svg class="ic"><use href="#i-volume"/></svg></button>
+          <input class="range vol-range" id="volume" type="range" min="0" max="100" step="1" value="80" aria-label="볼륨">
+        </div>
+        <button class="icon-btn" type="button" id="btn-repeat" title="반복"><svg class="ic"><use href="#i-repeat"/></svg></button>
+        <button class="icon-btn" type="button" id="btn-shuffle" title="셔플"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+        <button class="icon-btn" type="button" id="btn-theater" title="크게 보기 (F)"><svg class="ic"><use href="#i-expand"/></svg></button>
+      </div>
+    </footer>
+
+    <!-- Bottom navigation (phones) -->
+    <nav class="bottomnav">
+      <button class="bn-item" type="button" data-nav="home"><svg class="ic"><use href="#i-home"/></svg><span>홈</span></button>
+      <button class="bn-item" type="button" data-nav="search"><svg class="ic"><use href="#i-search"/></svg><span>검색</span></button>
+      <button class="bn-item" type="button" data-nav="library"><svg class="ic"><use href="#i-library"/></svg><span>보관함</span></button>
+    </nav>
+  </div>
+
+  <!-- Theater (music video) mode -->
+  <section class="theater" id="theater" hidden>
+    <div class="theater-bg" id="theater-bg"></div>
+    <div class="theater-inner">
+      <div class="theater-slot" id="theater-slot"></div>
+      <div class="theater-meta">
+        <div class="theater-title" id="theater-title"></div>
+        <div class="theater-artist" id="theater-artist"></div>
+      </div>
+    </div>
+    <button class="icon-btn theater-close" type="button" id="theater-close" title="닫기 (Esc)"><svg class="ic"><use href="#i-collapse"/></svg></button>
+  </section>
+
+  <!-- The single YouTube player. It is positioned over whichever slot is active, so it never reloads. -->
+  <div class="player-host empty" id="player-host">
+    <div id="yt-player"></div>
+    <button class="mini-expand" type="button" id="mini-expand" title="패널 열기"><svg class="ic"><use href="#i-panel"/></svg></button>
+    <button class="host-tap" type="button" id="host-tap" aria-label="지금 재생 중 열기"></button>
+  </div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+  <div class="menu" id="menu" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Settings -->
+  <dialog class="dialog settings" id="settings-dialog">
+    <form method="dialog" id="settings-form">
+      <div class="dialog-head">
+        <h2>YouTube 연결</h2>
+        <button class="icon-btn" type="button" id="settings-close" title="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+      </div>
+      <p class="dialog-lead">검색에는 무료 <b>YouTube Data API v3</b> 키가 필요해요. 키는 이 컴퓨터의 앱 안에만 저장됩니다.</p>
+      <ol class="steps">
+        <li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud Console</a>에서 새 프로젝트를 만들어요.</li>
+        <li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> 페이지에서 <b>사용</b>을 눌러요.</li>
+        <li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">사용자 인증 정보</a> → <b>사용자 인증 정보 만들기 → API 키</b>.</li>
+        <li>(권장) 키 제한 → 웹사이트 제한에 <code id="referrer-value">http://localhost:41730/*</code> 추가, API 제한은 YouTube Data API v3만.</li>
+      </ol>
+      <label class="field">
+        <span>API 키</span>
+        <input id="api-key-input" autofocus type="password" placeholder="AIza..." spellcheck="false" autocomplete="off">
+      </label>
+      <p class="field-msg" id="settings-msg"></p>
+      <p class="dialog-note">무료 할당량은 하루 10,000단위로, 검색 약 90~100회 정도예요. 같은 검색어는 앱이 기억해서 다시 쓰지 않아요.</p>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" id="remove-key">키 삭제</button>
+        <button class="btn primary" type="submit" id="save-key">저장하고 연결</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Text prompt -->
+  <dialog class="dialog prompt" id="prompt-dialog">
+    <form method="dialog">
+      <h2 id="prompt-title"></h2>
+      <input id="prompt-input" maxlength="60" required spellcheck="false">
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" id="prompt-cancel">취소</button>
+        <button class="btn primary" value="ok">확인</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
