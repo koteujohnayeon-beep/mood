@@ -1,5 +1,7 @@
 # mood — 데스크톱 음악 플레이어
 
+**핸드폰·웹에서 바로 쓰기: https://koteujohnayeon-beep.github.io/mood/**
+
 YouTube의 노래와 뮤직비디오를 검색해서 바로 듣고 볼 수 있는 Windows용 음악 앱입니다.
 설치할 것이 없습니다. Windows에 기본으로 있는 PowerShell과 Microsoft Edge만 사용합니다.
 
